@@ -1,0 +1,16 @@
+# Core — required for every exercise (the rdflib path works with just these)
+rdflib>=7.0
+SPARQLWrapper>=2.0
+requests>=2.31
+pandas>=2.0
+jupyterlab>=4.0
+ipykernel>=6.29     # lets VS Code / Jupyter run the venv as a notebook kernel
+python-dotenv>=1.0
+
+# LLM backends — install the ones you plan to use
+anthropic>=0.40      # Claude (needs ANTHROPIC_API_KEY)
+openai>=1.40         # GPT   (needs OPENAI_API_KEY)
+ollama>=0.3          # local models (needs the Ollama app + a pulled model)
+
+# Optional — only for the Exercise 7 UI demo
+streamlit>=1.30

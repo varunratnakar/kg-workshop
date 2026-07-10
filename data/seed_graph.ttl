@@ -1,0 +1,74 @@
+@prefix sch:  <http://example.org/scholarly#> .
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+
+########################################################################
+#  SEED GRAPH  —  Exercise 2 (populate the graph by hand)
+#
+#  This is what a human writes directly. It intentionally holds the
+#  papers that INTRODUCE methods. The papers that later ADOPT those
+#  methods in *other* subfields arrive from the messy CSV (Exercise 3)
+#  and from text extraction (Exercise 4). Only after all three load
+#  does the "method crossed a subfield boundary" query return in full.
+########################################################################
+
+#-----------------------  Institutions  -----------------------#
+sch:inst_cambridge a sch:Institution ; rdfs:label "University of Cambridge" .
+sch:inst_mit       a sch:Institution ; rdfs:label "MIT" .
+sch:inst_iitd      a sch:Institution ; rdfs:label "IIT Delhi" .
+
+#-----------------------  Research groups  --------------------#
+sch:grp_condmat  a sch:ResearchGroup ; rdfs:label "Condensed Matter Theory Lab" ;
+    sch:partOf sch:inst_cambridge .
+sch:grp_quantinfo a sch:ResearchGroup ; rdfs:label "Quantum Information Group" ;
+    sch:partOf sch:inst_mit .
+sch:grp_mlphys   a sch:ResearchGroup ; rdfs:label "ML-for-Physics Group" ;
+    sch:partOf sch:inst_iitd .
+
+#-----------------------  Subfields  --------------------------#
+sch:sub_condmat a sch:Subfield ; rdfs:label "Condensed Matter Physics" .
+sch:sub_quantinfo a sch:Subfield ; rdfs:label "Quantum Information" .
+sch:sub_ml a sch:Subfield ; rdfs:label "Machine Learning" .
+sch:sub_cosmo a sch:Subfield ; rdfs:label "Cosmology" .
+
+#-----------------------  Methods  ----------------------------#
+sch:m_tensornet a sch:Method ; rdfs:label "Tensor Network methods" .
+sch:m_vmc a sch:Method ; rdfs:label "Variational Monte Carlo" .
+
+#-----------------------  Researchers  ------------------------#
+sch:r_hollis a sch:Researcher ; rdfs:label "E. Hollis" ; sch:memberOf sch:grp_condmat .
+sch:r_okafor a sch:Researcher ; rdfs:label "N. Okafor" ; sch:memberOf sch:grp_condmat .
+sch:r_tanaka a sch:Researcher ; rdfs:label "R. Tanaka" ; sch:memberOf sch:grp_quantinfo .
+
+#-----------------------  Papers  -----------------------------#
+
+# THE introducer of Tensor Network methods, in Condensed Matter.
+sch:p_tn2011 a sch:Paper ;
+    rdfs:label "Tensor network renormalization for 2D lattices" ;
+    sch:year 2011 ;
+    sch:inSubfield sch:sub_condmat ;
+    sch:authoredBy sch:r_hollis , sch:r_okafor ;
+    sch:introducesMethod sch:m_tensornet .
+    # Note: no explicit sch:usesMethod here. Under RDFS inference,
+    # introducesMethod ⊑ usesMethod derives it. Query with reasoning
+    # ON vs OFF to see the difference.
+
+# Introduces Variational Monte Carlo, also Condensed Matter.
+sch:p_vmc2009 a sch:Paper ;
+    rdfs:label "Variational Monte Carlo for frustrated spin systems" ;
+    sch:year 2009 ;
+    sch:inSubfield sch:sub_condmat ;
+    sch:authoredBy sch:r_okafor ;
+    sch:introducesMethod sch:m_vmc .
+
+# A Quantum Information paper that ADOPTS tensor networks and cites the
+# 2011 introducer. This is one cross-subfield hit already present in the
+# seed data (CondMat -> QuantInfo).
+sch:p_qi2015 a sch:Paper ;
+    rdfs:label "Tensor networks for quantum error-correcting codes" ;
+    sch:year 2015 ;
+    sch:inSubfield sch:sub_quantinfo ;
+    sch:authoredBy sch:r_tanaka ;
+    sch:usesMethod sch:m_tensornet ;
+    sch:cites sch:p_tn2011 .

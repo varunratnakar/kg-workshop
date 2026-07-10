@@ -1,0 +1,8 @@
+id,title,authors,year,subfield,group,methods_used,introduces,cites
+p_ml2018,Neural-network quantum states for spin models,S. Rao; M. Iqbal,2018,machine learning,ML-for-Physics Group,variational monte carlo,,p_vmc2009
+p_ml2020,Message passing networks for molecular property prediction, G. Vidal & S. Rao ,2019.0,ML,ML-for-Physics Group,message passing,message passing,
+p_cm2017,DMRG study of the 2D Hubbard model,"Okafor, N.",'17,condensed matter,Condensed Matter Theory Lab,tensor networks,,p_tn2011
+p_qi2020,Variational eigensolvers for lattice gauge theories,R. Tanaka,2020 ,quantum information,Quantum Information Group,variational monte carlo,,p_vmc2009
+p_ml2022,Graph neural networks for materials discovery,M. Iqbal;S. Rao,2022,Machine-Learning,ML-for-Physics Group,tensor networks; message passing,,p_tn2011; p_ml2020
+p_stat2019,Bootstrap confidence intervals for small samples,A. Fernandes,2016,statistics,,,,
+p_cosmo2021,Bayesian reconstruction of large-scale structure,L. Moreau,2021,cosmology,,,,

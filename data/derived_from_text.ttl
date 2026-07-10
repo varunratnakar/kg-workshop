@@ -1,0 +1,47 @@
+@prefix sch:  <http://example.org/scholarly#> .
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+
+########################################################################
+#  DERIVED FROM TEXT  —  the validated end-state of Exercise 4.
+#
+#  What a human-checked extraction from the three abstracts yields:
+#    - Abstract 1's "the 2011 renormalization framework" resolved to the
+#      real URI sch:p_tn2011 (citation reconciliation)
+#    - E. Hollis matched to the EXISTING seed node, not duplicated
+#      (entity resolution across a cross-group collaboration)
+#    - Abstract 3's mention of tensor networks recognised as a CONTRAST,
+#      not a use -> NO sch:usesMethod sch:m_tensornet asserted (trap avoided)
+########################################################################
+
+# New method introduced in an abstract.
+sch:m_diffusion a sch:Method ; rdfs:label "Denoising Diffusion" .
+
+# New researcher (Nair); Hollis, Fernandes, Moreau are reused from earlier files.
+sch:r_nair a sch:Researcher ; rdfs:label "K. Nair" ; sch:memberOf sch:grp_mlphys .
+
+# Abstract 1 — adopts tensor networks in Machine Learning, cites the 2011 paper.
+# This is the hit that only appears AFTER text extraction.
+sch:p_ml2023tn a sch:Paper ;
+    rdfs:label "Tensor-network layers for scalable neural quantum states" ;
+    sch:year 2023 ; sch:inSubfield sch:sub_ml ;
+    sch:authoredBy sch:r_nair , sch:r_hollis ;
+    sch:usesMethod sch:m_tensornet ;
+    sch:cites sch:p_tn2011 .
+
+# Abstract 2 — introduces denoising diffusion in Machine Learning.
+sch:p_ml2022diff a sch:Paper ;
+    rdfs:label "Denoising diffusion priors for scientific inverse problems" ;
+    sch:year 2022 ; sch:inSubfield sch:sub_ml ;
+    sch:authoredBy sch:r_fernandes ;
+    sch:introducesMethod sch:m_diffusion .
+
+# Abstract 3 — adopts diffusion in Cosmology, cites Abstract 2.
+# Note: deliberately NO usesMethod sch:m_tensornet (the trap).
+sch:p_cosmo2024 a sch:Paper ;
+    rdfs:label "Posterior sampling for cosmic microwave background map reconstruction" ;
+    sch:year 2024 ; sch:inSubfield sch:sub_cosmo ;
+    sch:authoredBy sch:r_moreau ;
+    sch:usesMethod sch:m_diffusion ;
+    sch:cites sch:p_ml2022diff .

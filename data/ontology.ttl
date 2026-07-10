@@ -1,0 +1,106 @@
+@prefix sch:  <http://example.org/scholarly#> .
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+
+#############################################################
+#  A small, self-contained ontology for a scholarly graph.
+#
+#  In the real world you would reuse mature vocabularies:
+#    - FaBiO / CiTO  (bibliography + citation typing)
+#    - schema.org    (CreativeWork, Person, Organization)
+#    - the OpenAlex data model
+#  We define a clean local vocabulary here so the workshop is
+#  fully runnable offline and everyone can read every term.
+#
+#  NOTE the two axioms marked  [INFERENCE DEMO]  below. They are
+#  what let GraphDB *derive facts you never typed*. Turn on an
+#  RDFS/OWL ruleset in the Workbench and watch new triples appear.
+#############################################################
+
+sch:Ontology a owl:Ontology ;
+    rdfs:label "Scholarly KG — workshop ontology" ;
+    rdfs:comment "Minimal ontology for papers, people, groups, methods and topics." .
+
+########################  CLASSES  ##########################
+
+sch:Organization a rdfs:Class ;
+    rdfs:label "Organization" .
+
+# [INFERENCE DEMO #1 — subclass]
+# Every ResearchGroup and Institution is an Organization.
+# A query for ?x a sch:Organization returns groups + institutions
+# ONLY when inference is on. With no reasoning it returns nothing,
+# because we never assert the Organization type directly.
+sch:ResearchGroup a rdfs:Class ;
+    rdfs:label "Research group" ;
+    rdfs:subClassOf sch:Organization .
+
+sch:Institution a rdfs:Class ;
+    rdfs:label "Institution" ;
+    rdfs:subClassOf sch:Organization .
+
+sch:Paper a rdfs:Class ;
+    rdfs:label "Paper" .
+
+sch:Researcher a rdfs:Class ;
+    rdfs:label "Researcher" .
+
+sch:Method a rdfs:Class ;
+    rdfs:label "Method" .
+
+sch:Subfield a rdfs:Class ;
+    rdfs:label "Subfield" .
+
+######################  PROPERTIES  #########################
+
+sch:authoredBy a rdf:Property ;
+    rdfs:label "authored by" ;
+    rdfs:domain sch:Paper ;
+    rdfs:range  sch:Researcher .
+
+sch:memberOf a rdf:Property ;
+    rdfs:label "member of" ;
+    rdfs:domain sch:Researcher ;
+    rdfs:range  sch:ResearchGroup .
+
+sch:partOf a rdf:Property ;
+    rdfs:label "part of" ;
+    rdfs:domain sch:ResearchGroup ;
+    rdfs:range  sch:Institution .
+
+sch:inSubfield a rdf:Property ;
+    rdfs:label "in subfield" ;
+    rdfs:domain sch:Paper ;
+    rdfs:range  sch:Subfield .
+
+sch:usesMethod a rdf:Property ;
+    rdfs:label "uses method" ;
+    rdfs:domain sch:Paper ;
+    rdfs:range  sch:Method .
+
+# [INFERENCE DEMO #2 — subproperty]
+# If a paper INTRODUCES a method, it also USES it.
+# We only ever assert sch:introducesMethod in the data; the
+# sch:usesMethod triples for those papers are DERIVED by inference.
+# Great teaching contrast: this relationship *should* be inferred,
+# whereas sch:cites (below) should NOT be made transitive.
+sch:introducesMethod a rdf:Property ;
+    rdfs:label "introduces method" ;
+    rdfs:domain sch:Paper ;
+    rdfs:range  sch:Method ;
+    rdfs:subPropertyOf sch:usesMethod .
+
+sch:cites a rdf:Property ;
+    rdfs:label "cites" ;
+    rdfs:domain sch:Paper ;
+    rdfs:range  sch:Paper .
+# Deliberately NOT owl:TransitiveProperty. "A cites B, B cites C"
+# does not mean "A cites C". A good moment to discuss which
+# relationships are safe to let a reasoner close over.
+
+sch:year a rdf:Property ;
+    rdfs:label "publication year" ;
+    rdfs:domain sch:Paper ;
+    rdfs:range  xsd:integer .

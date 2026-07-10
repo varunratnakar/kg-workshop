@@ -1,0 +1,24 @@
+# Optional GraphDB tier for the workshop.
+#
+# Pinned to a 10.x image on purpose: from GraphDB 10 onward the container runs
+# in FREE mode with no license file (the license-by-email requirement only
+# returns on 11.x). Any 10.x tag works — bump the tag if you like.
+#
+#   docker compose up -d      # start; Workbench at http://localhost:7200
+#   docker compose down       # stop  (add -v to also delete the data volume)
+#
+# After first start, create a repository named "workshop" with the RDFS-Plus
+# ruleset — see the README section "The GraphDB tier (optional)".
+
+services:
+  graphdb:
+    image: ontotext/graphdb:10.7.0
+    container_name: graphdb-workshop
+    ports:
+      - "127.0.0.1:7200:7200"      # bind to localhost only
+    volumes:
+      - graphdb-data:/opt/graphdb/home   # persist data across restarts
+    restart: unless-stopped
+
+volumes:
+  graphdb-data:

@@ -1,0 +1,75 @@
+@prefix sch:  <http://example.org/scholarly#> .
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+
+########################################################################
+#  DERIVED FROM CSV  —  the validated end-state of Exercise 3.
+#
+#  This is what a correct, human-checked run of the LLM-written
+#  CSV -> triples script produces after normalizing the mess:
+#    - author strings split on ; & , and matched to Researcher nodes
+#    - year formats ('17, 2019.0, "2021 ") coerced to integers
+#    - subfield labels (ML / machine learning / Machine-Learning) unified
+#    - free-text method names mapped to existing Method URIs
+#  Notebook 5 loads this to advance the shared graph deterministically.
+########################################################################
+
+# A subfield the seed graph didn't have yet.
+sch:sub_stats a sch:Subfield ; rdfs:label "Statistics" .
+
+# New method introduced by a CSV paper.
+sch:m_msgpass a sch:Method ; rdfs:label "Message Passing" .
+
+# New researchers. Rao/Iqbal/Vidal are in the ML-for-Physics group;
+# Fernandes and Moreau had no affiliation listed in the CSV (kept honest).
+sch:r_rao    a sch:Researcher ; rdfs:label "S. Rao"       ; sch:memberOf sch:grp_mlphys .
+sch:r_iqbal  a sch:Researcher ; rdfs:label "M. Iqbal"     ; sch:memberOf sch:grp_mlphys .
+sch:r_vidal  a sch:Researcher ; rdfs:label "G. Vidal"     ; sch:memberOf sch:grp_mlphys .
+sch:r_fernandes a sch:Researcher ; rdfs:label "A. Fernandes" .
+sch:r_moreau a sch:Researcher ; rdfs:label "L. Moreau" .
+
+# Papers.
+sch:p_ml2018 a sch:Paper ;
+    rdfs:label "Neural-network quantum states for spin models" ;
+    sch:year 2018 ; sch:inSubfield sch:sub_ml ;
+    sch:authoredBy sch:r_rao , sch:r_iqbal ;
+    sch:usesMethod sch:m_vmc ;
+    sch:cites sch:p_vmc2009 .
+
+sch:p_ml2020 a sch:Paper ;
+    rdfs:label "Message passing networks for molecular property prediction" ;
+    sch:year 2019 ; sch:inSubfield sch:sub_ml ;
+    sch:authoredBy sch:r_vidal , sch:r_rao ;
+    sch:introducesMethod sch:m_msgpass .
+
+sch:p_cm2017 a sch:Paper ;
+    rdfs:label "DMRG study of the 2D Hubbard model" ;
+    sch:year 2017 ; sch:inSubfield sch:sub_condmat ;
+    sch:authoredBy sch:r_okafor ;
+    sch:usesMethod sch:m_tensornet ;
+    sch:cites sch:p_tn2011 .
+
+sch:p_qi2020 a sch:Paper ;
+    rdfs:label "Variational eigensolvers for lattice gauge theories" ;
+    sch:year 2020 ; sch:inSubfield sch:sub_quantinfo ;
+    sch:authoredBy sch:r_tanaka ;
+    sch:usesMethod sch:m_vmc ;
+    sch:cites sch:p_vmc2009 .
+
+sch:p_ml2022 a sch:Paper ;
+    rdfs:label "Graph neural networks for materials discovery" ;
+    sch:year 2022 ; sch:inSubfield sch:sub_ml ;
+    sch:authoredBy sch:r_iqbal , sch:r_rao ;
+    sch:usesMethod sch:m_tensornet , sch:m_msgpass ;
+    sch:cites sch:p_tn2011 , sch:p_ml2020 .
+
+sch:p_stat2019 a sch:Paper ;
+    rdfs:label "Bootstrap confidence intervals for small samples" ;
+    sch:year 2016 ; sch:inSubfield sch:sub_stats ;
+    sch:authoredBy sch:r_fernandes .
+
+sch:p_cosmo2021 a sch:Paper ;
+    rdfs:label "Bayesian reconstruction of large-scale structure" ;
+    sch:year 2021 ; sch:inSubfield sch:sub_cosmo ;
+    sch:authoredBy sch:r_moreau .

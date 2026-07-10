@@ -1,0 +1,31 @@
+# GraphDB repository configuration for the workshop.
+#
+# Creates a repository with ID "workshop" and the RDFS-Plus (optimized) ruleset,
+# so the inference exercise in Notebook 5 works (subClassOf / subPropertyOf
+# entailment). With the container running:
+#
+#   curl -X POST http://localhost:7200/rest/repositories \
+#        -F "config=@graphdb/workshop-repo.ttl"
+#
+# (Or create it in the Workbench UI and pick the same ruleset — see the README.)
+
+@prefix rep:  <http://www.openrdf.org/config/repository#> .
+@prefix sr:   <http://www.openrdf.org/config/repository/sail#> .
+@prefix sail: <http://www.openrdf.org/config/sail#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix graphdb: <http://www.ontotext.com/config/graphdb#> .
+
+[] a rep:Repository ;
+    rep:repositoryID "workshop" ;
+    rdfs:label "KG workshop repository" ;
+    rep:repositoryImpl [
+        rep:repositoryType "graphdb:SailRepository" ;
+        sr:sailImpl [
+            sail:sailType "graphdb:Sail" ;
+            graphdb:base-URL "http://example.org/scholarly#" ;
+            graphdb:ruleset "rdfsplus-optimized" ;
+            graphdb:enable-context-index "false" ;
+            graphdb:enablePredicateList "true" ;
+            graphdb:in-memory-literal-properties "true" ;
+        ]
+    ] .
